@@ -1,0 +1,12 @@
+# depslib dependency file v1.0
+1796822910 source:e:\random coding bs\c++\aka\main.cpp
+	<chrono>
+	<cmath>
+	<fstream>
+	<iomanip>
+	<iostream>
+	<map>
+	<sstream>
+	<string>
+	<vector>
+
