@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FPB Euclidean: iteratif dan rekursif</title>
+<style>
+:root{--paper:#F3F5F9;--ink:#182033;--soft:#566078;--line:#CDD3E0;--it:#2447C8;--re:#D9621A;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--mono:ui-monospace,Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--it)}
+:focus-visible{outline:3px solid var(--re);outline-offset:2px}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px clamp(16px,4vw,56px);border-bottom:1px solid var(--line)}
+.top b{font-family:var(--serif);font-size:18px}
+.top nav{display:flex;gap:20px;flex-wrap:wrap}
+.top nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--re)}
+section{padding:clamp(36px,6vw,80px) clamp(16px,4vw,56px)}
+h1,h2{font-family:var(--serif);line-height:1.12;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,60px);max-width:13em}
+h2{font-size:clamp(26px,3.2vw,38px)}
+h3{font-size:17px;margin:0 0 8px}
+p{max-width:62ch;margin:0 0 1em}
+.hero{display:grid;grid-template-columns:minmax(300px,5fr) 6fr;gap:clamp(24px,4vw,64px);align-items:start}
+.lead{color:var(--soft);font-size:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin:22px 0 10px}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--soft);gap:4px}
+input[type=number],input[type=text],select{font:16px var(--mono);padding:8px 10px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:2px;width:11.5em}
+input[type=text]{width:100%;min-width:0}
+button{font:600 15px var(--sans);padding:9px 14px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:2px;cursor:pointer}
+button:hover{background:var(--ink);color:#fff}
+button.go{background:var(--it);border-color:var(--it);color:#fff}
+button.go:hover{background:var(--ink);border-color:var(--ink)}
+button[disabled]{opacity:.5;cursor:wait}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets button{font-weight:500;font-size:14px;padding:6px 10px}
+.out{font-family:var(--mono);font-size:15px;margin:14px 0 0}
+.out b{font-size:22px}
+#tile{width:100%;height:auto;display:block;background:#fff;border:1.5px solid var(--ink)}
+#tile rect{transition:opacity .15s}
+.dim #tile rect.t{opacity:.35}
+.dim #tile rect.t.hot{opacity:1;stroke:var(--ink);stroke-width:3}
+.cap{font-size:13px;color:var(--soft);margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px);margin-top:36px}
+table{border-collapse:collapse;font:14px var(--mono);width:100%}
+th,td{padding:5px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-family:var(--sans);font-weight:600;border-bottom:1.5px solid var(--ink);text-align:right}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover{background:#fff}
+tr[data-s].hot{background:#FFF3C4}
+.wrap{overflow-x:auto}
+pre{font:13px/1.5 var(--mono);margin:0;overflow:auto;background:#fff;border:1px solid var(--line);padding:12px 14px}
+.stack{font:13.5px/1.55 var(--mono);white-space:pre;overflow-x:auto;background:#fff;border:1px solid var(--line);padding:10px 14px}
+.stack span.hot{background:#FFF3C4}
+.band{background:#fff;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.seg{display:inline-flex;border:1.5px solid var(--ink)}
+.seg button{border:0;border-radius:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.chk{flex-direction:row;align-items:center;color:var(--ink);font-size:15px;gap:6px}
+.sw{width:12px;height:12px;display:inline-block}
+.row2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,3vw,48px);align-items:start;margin-top:20px}
+svg text{font-family:var(--sans)}
+.note{background:#FFF3C4;padding:10px 14px;border-left:5px solid var(--re);max-width:70ch;margin:14px 0}
+footer{padding:28px clamp(16px,4vw,56px);color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+  .hero>*,.two>*,.row2>*{min-width:0}
+@media(max-width:900px){.hero,.two,.row2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="top"><b>FPB Euclidean</b><nav><a href="#mulai">Simulasi</a><a href="#uji">Uji kecepatan</a><a href="#kelas">Kelas kompleksitas</a><a href="#dataset">Studi kasus</a><a href="#kode">Pseudocode</a></nav></div>
+
+<section id="mulai">
+<div class="hero">
+<div>
+<h1>Euclid mencari FPB dengan persegi</h1>
+<p class="lead">Bagi persegi panjang a × b menjadi persegi terbesar yang muat. Sisanya dibagi lagi, sampai habis. Tiap blok warna di samping adalah satu operasi modulo, jadi jumlah blok sama dengan jumlah langkah algoritma.</p>
+<div class="ctl">
+<label>a<input id="a" type="number" min="1" step="1" value="21"></label>
+<label>b<input id="b" type="number" min="1" step="1" value="13"></label>
+<button class="go" id="hit">Hitung</button>
+</div>
+<div class="presets" role="group" aria-label="Contoh pasangan">
+<button data-p="worst">Terburuk: Fibonacci 144, 89</button>
+<button data-p="best">Terbaik: 200, 100</button>
+<button data-p="ds">Dataset: 130, 105</button>
+</div>
+<p class="out" id="out" aria-live="polite"></p>
+</div>
+<div><svg id="tile" viewBox="0 0 600 600" role="img" aria-label="Pecahan persegi panjang menurut langkah Euclid"></svg><p class="cap" id="cap"></p></div>
+</div>
+<div class="two">
+<div><h3>Iteratif: perulangan while</h3><div class="wrap"><table id="tIt"></table></div></div>
+<div><h3>Rekursif: tumpukan pemanggilan</h3><div class="stack" id="stRe"></div></div>
+</div>
+</section>
+
+<section id="jejak">
+<h2>Jejak pemanggilan</h2>
+<p>Pilih algoritma, isi a dan b, lalu lihat setiap langkahnya. Pada rekursif, tiap baris adalah satu pemanggilan fungsi yang menunggu pemanggilan berikutnya selesai.</p>
+<div class="ctl">
+<label>a<input id="ja" type="number" min="1" step="1" value="1597"></label>
+<label>b<input id="jb" type="number" min="1" step="1" value="987"></label>
+<button id="jhit" style="background:var(--ink);color:#fff">Hitung</button>
+</div>
+<div class="seg" role="group" aria-label="Algoritma"><button id="jIt" aria-pressed="false">Iteratif</button><button id="jRe" aria-pressed="true">Rekursif</button></div>
+<p id="jsum" aria-live="polite" style="margin-top:16px"></p>
+<div class="stack" id="jst" style="max-width:640px"></div>
+</section>
+
+<section id="uji" class="band">
+<h2>Uji kecepatan kedua algoritma</h2>
+<p>Kedua algoritma selalu menerima pasangan (a, b) yang sama persis. Pilih sumber data, algoritma yang ditampilkan, dan kasus pada grafik.</p>
+<div class="ctl">
+<div class="seg" role="group" aria-label="Sumber data"><button id="srcPy" aria-pressed="true">Hasil Python</button><button id="srcJs" aria-pressed="false">Ukur di browser</button></div>
+<label class="chk"><input type="checkbox" id="cIt" checked><span class="sw" style="background:var(--it)"></span>Iteratif</label>
+<label class="chk"><input type="checkbox" id="cRe" checked><span class="sw" style="background:var(--re)"></span>Rekursif</label>
+<label>Kasus pada grafik<select id="kasus"><option value="worst">Terburuk</option><option value="average">Rata-rata</option><option value="best">Terbaik</option></select></label>
+</div>
+<div class="ctl" id="jsctl" hidden>
+<label style="flex:1 1 240px">Ukuran input n, pisahkan dengan koma (1 sampai 1.000.000.000.000.000)<input type="text" id="ukuran" value="1, 10, 100, 1000, 100000, 1000000000, 1000000000000"></label>
+<button class="go" id="jalan">Ukur sekarang</button>
+</div>
+<p class="cap" id="meta"></p>
+<div class="row2">
+<div><svg id="chart" viewBox="0 0 720 380" role="img" aria-label="Grafik running time"></svg></div>
+<div><h3>Ringkasan</h3><p id="sum"></p><div class="note" id="warn"></div></div>
+</div>
+<div class="wrap" style="margin-top:24px"><table id="tab"></table></div>
+</section>
+
+<section id="kelas">
+<h2>Kelas kompleksitas</h2>
+<p>Operasi dasarnya modulo (a % b), dengan n = min(a, b). Setelah dua langkah berturut-turut, nilai a paling sedikit berkurang separuh, sehingga langkah paling banyak sekitar 2 log₂ n. Pada Fibonacci berurutan batasnya tercapai (Teorema Lamé).</p>
+<div class="wrap"><table style="max-width:760px"><thead><tr><th>Kasus</th><th>Pasangan input</th><th>Banyak modulo</th><th>Big O</th><th>Big Ω</th><th>Big Θ</th></tr></thead><tbody>
+<tr><td>Terbaik</td><td>(2n, n)</td><td>1</td><td>O(1)</td><td>Ω(1)</td><td>Θ(1)</td></tr>
+<tr><td>Rata-rata</td><td>acak, n &lt; a &lt; 2n</td><td>≈ 0,843 ln n</td><td>O(log n)</td><td>Ω(log n)</td><td>Θ(log n)</td></tr>
+<tr><td>Terburuk</td><td>(F<sub>k+1</sub>, F<sub>k</sub>)</td><td>≈ log<sub>φ</sub> n</td><td>O(log n)</td><td>Ω(log n)</td><td>Θ(log n)</td></tr></tbody></table></div>
+<h3 style="margin-top:28px">Kelas kompleksitas tiap algoritma</h3>
+<div class="wrap"><table style="max-width:760px"><thead><tr><th>Algoritma</th><th>Waktu terbaik</th><th>Waktu rata-rata</th><th>Waktu terburuk</th><th>Ruang tambahan</th></tr></thead><tbody>
+<tr><td>Iteratif</td><td>Θ(1)</td><td>Θ(log n)</td><td>Θ(log n)</td><td>O(1)</td></tr>
+<tr><td>Rekursif</td><td>Θ(1)</td><td>Θ(log n)</td><td>Θ(log n)</td><td>O(log n)</td></tr></tbody></table></div>
+<div class="two" style="margin-top:20px">
+<div><h3>Iteratif</h3><p>Setiap putaran <code>while</code> melakukan tepat satu modulo, jadi T(n) sama dengan jumlah putaran. Terbaik Θ(1), rata-rata dan terburuk Θ(log n). Ruangnya O(1) karena hanya a, b, dan sisa yang dipakai ulang di setiap putaran.</p></div>
+<div><h3>Rekursif</h3><p>Setiap pemanggilan dengan b ≠ 0 melakukan satu modulo lalu memanggil dirinya sendiri: T(a, b) = T(b, a mod b) + 1, dengan T(a, 0) = 0. Kelas waktunya sama dengan iteratif. Ruangnya O(log n) karena tiap pemanggilan membuat satu frame call stack, sedalam jumlah modulo ditambah satu.</p></div>
+</div>
+<p>Contoh kasus terburuk n = 10⁹ (pasangan Fibonacci): 43 modulo. Iteratif menjalankan 43 putaran dengan ruang tetap, sedangkan rekursif membuat 44 pemanggilan yang bertumpuk di call stack.</p>
+<p style="margin-top:18px">Waktu keduanya sama-sama logaritmik. Bedanya ada di ruang: iteratif memakai O(1), rekursif memakai O(log n) untuk call stack, karena satu pemanggilan menunggu pemanggilan berikutnya selesai. Selisih kecepatan yang terukur adalah soal konstanta, bukan orde.</p>
+</section>
+
+<section id="dataset" class="band">
+<h2>Studi kasus: interval pengiriman Amazon Delivery</h2>
+<p>Rata-rata Delivery_Time tiap Area dibulatkan ke kelipatan 5 menit menjadi interval rute. FPB dari semua interval adalah satuan jadwal terbesar yang cocok untuk semua rute.</p>
+<div class="two" style="margin-top:12px">
+<div class="wrap"><table id="tDs"></table></div>
+<div><h3>Hitungan manual FPB berantai</h3><div class="stack" id="stDs"></div></div>
+</div>
+</section>
+
+<section id="kode">
+<h2>Pseudocode</h2>
+<p>Keduanya hanya berbeda pada perulangan <code>while</code> melawan pemanggilan diri sendiri. Kode Python lengkapnya ada di berkas <code>fpb_iteratif.py</code> dan <code>fpb_rekursif.py</code>.</p>
+<div class="two" style="margin-top:12px"><div><h3>Iteratif</h3><pre id="cIt2"></pre></div><div><h3>Rekursif</h3><pre id="cRe2"></pre></div></div>
+</section>
+<footer>Tugas Besar Analisis Kompleksitas Algoritma 2026/2027. Rafi Ahmad Muzzaki (103012500280) dan Muhammad Rafi Hazimulfikri (103012530059).</footer>
+
+<script>
+const D={"hasil": {"meta": {"python": "3.12.3", "implementasi": "CPython", "mesin": "x86_64", "sistem": "Linux", "warmup": 3000, "ulang": 10000, "batch": 15}, "baris": [{"kasus": "best", "n": 1, "a": 2, "b": 1, "fpb": 1, "modulo_iteratif": 1, "modulo_rekursif": 1, "waktu_iteratif_ns": 79.6, "waktu_rekursif_ns": 91.07, "hasil_sama": true}, {"kasus": "average", "n": 1, "a": 2, "b": 1, "fpb": 1, "modulo_iteratif": 1, "modulo_rekursif": 1, "waktu_iteratif_ns": 80.14, "waktu_rekursif_ns": 89.39, "hasil_sama": true}, {"kasus": "worst", "n": 1, "a": 2, "b": 1, "fpb": 1, "modulo_iteratif": 1, "modulo_rekursif": 1, "waktu_iteratif_ns": 80.7, "waktu_rekursif_ns": 90.07, "hasil_sama": true}, {"kasus": "best", "n": 10, "a": 20, "b": 10, "fpb": 10, "modulo_iteratif": 1, "modulo_rekursif": 1, "waktu_iteratif_ns": 82.39, "waktu_rekursif_ns": 98.13, "hasil_sama": true}, {"kasus": "average", "n": 10, "a": 14, "b": 10, "fpb": 2, "modulo_iteratif": 3, "modulo_rekursif": 3, "waktu_iteratif_ns": 179.89, "waktu_rekursif_ns": 209.79, "hasil_sama": true}, {"kasus": "worst", "n": 10, "a": 13, "b": 8, "fpb": 1, "modulo_iteratif": 5, "modulo_rekursif": 5, "waktu_iteratif_ns": 320.22, "waktu_rekursif_ns": 435.15, "hasil_sama": true}, {"kasus": "best", "n": 20, "a": 40, "b": 20, "fpb": 20, "modulo_iteratif": 1, "modulo_rekursif": 1, "waktu_iteratif_ns": 78.42, "waktu_rekursif_ns": 86.58, "hasil_sama": true}, {"kasus": "average", "n": 20, "a": 39, "b": 20, "fpb": 1, "modulo_iteratif": 3, "modulo_rekursif": 3, "waktu_iteratif_ns": 172.23, "waktu_rekursif_ns": 200.99, "hasil_sama": true}, {"kasus": "worst", "n": 20, "a": 21, "b": 13, "fpb": 1, "modulo_iteratif": 6, "modulo_rekursif": 6, "waktu_iteratif_ns": 358.35, "waktu_rekursif_ns": 416.68, "hasil_sama": true}, {"kasus": "best", "n": 50, "a": 100, "b": 50, "fpb": 50, "modulo_iteratif": 1, "modulo_rekursif": 1, "waktu_iteratif_ns": 81.85, "waktu_rekursif_ns": 89.92, "hasil_sama": true}, {"kasus": "average", "n": 50, "a": 88, "b": 50, "fpb": 2, "modulo_iteratif": 4, "modulo_rekursif": 4, "waktu_iteratif_ns": 220.73, "waktu_rekursif_ns": 308.88, "hasil_sama": true}, {"kasus": "worst", "n": 50, "a": 55, "b": 34, "fpb": 1, "modulo_iteratif": 8, "modulo_rekursif": 8, "waktu_iteratif_ns": 427.37, "waktu_rekursif_ns": 529.34, "hasil_sama": true}, {"kasus": "best", "n": 100, "a": 200, "b": 100, "fpb": 100, "modulo_iteratif": 1, "modulo_rekursif": 1, "waktu_iteratif_ns": 80.29, "waktu_rekursif_ns": 90.52, "hasil_sama": true}, {"kasus": "average", "n": 100, "a": 191, "b": 100, "fpb": 1, "modulo_iteratif": 4, "modulo_rekursif": 4, "waktu_iteratif_ns": 220.03, "waktu_rekursif_ns": 307.63, "hasil_sama": true}, {"kasus": "worst", "n": 100, "a": 144, "b": 89, "fpb": 1, "modulo_iteratif": 10, "modulo_rekursif": 10, "waktu_iteratif_ns": 512.29, "waktu_rekursif_ns": 639.15, "hasil_sama": true}, {"kasus": "best", "n": 500, "a": 1000, "b": 500, "fpb": 500, "modulo_iteratif": 1, "modulo_rekursif": 1, "waktu_iteratif_ns": 81.79, "waktu_rekursif_ns": 92.68, "hasil_sama": true}, {"kasus": "average", "n": 500, "a": 845, "b": 500, "fpb": 5, "modulo_iteratif": 6, "modulo_rekursif": 6, "waktu_iteratif_ns": 311.19, "waktu_rekursif_ns": 381.16, "hasil_sama": true}, {"kasus": "worst", "n": 500, "a": 610, "b": 377, "fpb": 1, "modulo_iteratif": 13, "modulo_rekursif": 13, "waktu_iteratif_ns": 652.31, "waktu_rekursif_ns": 820.84, "hasil_sama": true}, {"kasus": "best", "n": 1000, "a": 2000, "b": 1000, "fpb": 1000, "modulo_iteratif": 1, "modulo_rekursif": 1, "waktu_iteratif_ns": 88.07, "waktu_rekursif_ns": 95.38, "hasil_sama": true}, {"kasus": "average", "n": 1000, "a": 1972, "b": 1000, "fpb": 4, "modulo_iteratif": 6, "modulo_rekursif": 6, "waktu_iteratif_ns": 303.35, "waktu_rekursif_ns": 370.46, "hasil_sama": true}, {"kasus": "worst", "n": 1000, "a": 1597, "b": 987, "fpb": 1, "modulo_iteratif": 15, "modulo_rekursif": 15, "waktu_iteratif_ns": 723.05, "waktu_rekursif_ns": 889.59, "hasil_sama": true}, {"kasus": "best", "n": 5000, "a": 10000, "b": 5000, "fpb": 5000, "modulo_iteratif": 1, "modulo_rekursif": 1, "waktu_iteratif_ns": 75.6, "waktu_rekursif_ns": 83.84, "hasil_sama": true}, {"kasus": "average", "n": 5000, "a": 7992, "b": 5000, "fpb": 8, "modulo_iteratif": 8, "modulo_rekursif": 8, "waktu_iteratif_ns": 397.71, "waktu_rekursif_ns": 501.06, "hasil_sama": true}, {"kasus": "worst", "n": 5000, "a": 6765, "b": 4181, "fpb": 1, "modulo_iteratif": 18, "modulo_rekursif": 18, "waktu_iteratif_ns": 880.92, "waktu_rekursif_ns": 1094.55, "hasil_sama": true}, {"kasus": "best", "n": 10000, "a": 20000, "b": 10000, "fpb": 10000, "modulo_iteratif": 1, "modulo_rekursif": 1, "waktu_iteratif_ns": 77.15, "waktu_rekursif_ns": 86.91, "hasil_sama": true}, {"kasus": "average", "n": 10000, "a": 12604, "b": 10000, "fpb": 4, "modulo_iteratif": 9, "modulo_rekursif": 9, "waktu_iteratif_ns": 452.57, "waktu_rekursif_ns": 604.43, "hasil_sama": true}, {"kasus": "worst", "n": 10000, "a": 10946, "b": 6765, "fpb": 1, "modulo_iteratif": 19, "modulo_rekursif": 19, "waktu_iteratif_ns": 964.61, "waktu_rekursif_ns": 1152.73, "hasil_sama": true}, {"kasus": "best", "n": 1000000, "a": 2000000, "b": 1000000, "fpb": 1000000, "modulo_iteratif": 1, "modulo_rekursif": 1, "waktu_iteratif_ns": 82.04, "waktu_rekursif_ns": 91.48, "hasil_sama": true}, {"kasus": "average", "n": 1000000, "a": 1382223, "b": 1000000, "fpb": 1, "modulo_iteratif": 13, "modulo_rekursif": 13, "waktu_iteratif_ns": 687.21, "waktu_rekursif_ns": 819.09, "hasil_sama": true}, {"kasus": "worst", "n": 1000000, "a": 1346269, "b": 832040, "fpb": 1, "modulo_iteratif": 29, "modulo_rekursif": 29, "waktu_iteratif_ns": 1470.69, "waktu_rekursif_ns": 1774.23, "hasil_sama": true}, {"kasus": "best", "n": 1000000000, "a": 2000000000, "b": 1000000000, "fpb": 1000000000, "modulo_iteratif": 1, "modulo_rekursif": 1, "waktu_iteratif_ns": 86.28, "waktu_rekursif_ns": 93.14, "hasil_sama": true}, {"kasus": "average", "n": 1000000000, "a": 1306559519, "b": 1000000000, "fpb": 1, "modulo_iteratif": 18, "modulo_rekursif": 18, "waktu_iteratif_ns": 1042.95, "waktu_rekursif_ns": 1233.07, "hasil_sama": true}, {"kasus": "worst", "n": 1000000000, "a": 1134903170, "b": 701408733, "fpb": 1, "modulo_iteratif": 43, "modulo_rekursif": 43, "waktu_iteratif_ns": 2478.84, "waktu_rekursif_ns": 2848.14, "hasil_sama": true}]}, "dataset": {"baris": 43739, "rute": [{"area": "Metropolitian", "jumlah": 32698, "rata": 129.7, "interval": 130}, {"area": "Other", "jumlah": 1138, "rata": 104.46, "interval": 105}, {"area": "Semi-Urban", "jumlah": 152, "rata": 238.55, "interval": 240}, {"area": "Urban", "jumlah": 9751, "rata": 109.43, "interval": 110}], "rantai": [{"a": 130, "b": 105, "hasil": 5, "modulo": 3, "langkah": [[130, 105, 25], [105, 25, 5], [25, 5, 0]]}, {"a": 5, "b": 240, "hasil": 5, "modulo": 2, "langkah": [[5, 240, 5], [240, 5, 0]]}, {"a": 5, "b": 110, "hasil": 5, "modulo": 2, "langkah": [[5, 110, 5], [110, 5, 0]]}], "fpb": 5}};
+const $=id=>document.getElementById(id);
+const nf=v=>Number(v).toLocaleString('id-ID');
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* ---------- port JavaScript dari fpb_iteratif.py dan fpb_rekursif.py ---------- */
+let jm=0;
+function fpbIt(a,b){while(b!==0){jm++;const s=a%b;a=b;b=s}return a}
+function fpbRe(a,b){if(b===0)return a;jm++;return fpbRe(b,a%b)}
+function jejak(a,b){const L=[];while(b!==0){L.push([a,b,a%b]);const s=a%b;a=b;b=s}return {L,g:a}}
+
+/* ---------- simulasi: persegi Euclid ---------- */
+function render(a,b){
+  const {L,g}=jejak(a,b);
+  const W=Math.max(a,b),H=Math.min(a,b),S=560/W,ox=20,oy=20;
+  let x=0,y=0,horiz=true,svg='';
+  L.forEach((s,i)=>{
+    const q=Math.floor(s[0]/s[1]),side=s[1],hue=222,li=30+Math.round(48*i/Math.max(L.length-1,1));
+    if(q<1)return;
+    const fill=`hsl(${hue} 68% ${li}%)`,txt=li<58?'#fff':'#182033';
+    for(let k=0;k<Math.min(q,12);k++){
+      const bx=horiz?x+k*side:x,by=horiz?y:y+k*side;
+      svg+=`<rect class="t" data-s="${i}" x="${ox+bx*S}" y="${oy+by*S}" width="${side*S}" height="${side*S}" fill="${fill}" stroke="#fff" stroke-width="1.5"/>`;
+    }
+    if(q>12){const bx=horiz?x+12*side:x,by=horiz?y:y+12*side,w=horiz?(q-12)*side:side,h=horiz?side:(q-12)*side;
+      svg+=`<rect class="t" data-s="${i}" x="${ox+bx*S}" y="${oy+by*S}" width="${w*S}" height="${h*S}" fill="${fill}" stroke="#fff" stroke-width="1.5"/>`}
+    const bw=horiz?q*side:side,bh=horiz?side:q*side,px=ox+(x+bw/2)*S,py=oy+(y+bh/2)*S;
+    if(Math.min(bw,bh)*S>26)svg+=`<text x="${px}" y="${py}" fill="${txt}" stroke="${fill}" stroke-width="6" paint-order="stroke" font-size="${Math.min(22,Math.min(bw,bh)*S/2.6)}" text-anchor="middle" dominant-baseline="central" pointer-events="none">${q>1?q+'×':''}${nf(side)}</text>`;
+    if(horiz)x+=q*side;else y+=q*side;horiz=!horiz;
+  });
+  $('tile').setAttribute('viewBox',`0 0 600 ${Math.ceil(H*S+40)}`);$('tile').innerHTML=svg;
+  $('out').innerHTML=`FPB(${nf(a)}, ${nf(b)}) = <b>${nf(g)}</b><br>${L.length} operasi modulo, ${L.length+1} pemanggilan rekursif`;
+  $('cap').textContent=L.length>40?'Blok sangat kecil tidak terlihat; hitung langkah pada tabel.':'Angka di dalam blok adalah sisi persegi. Arahkan kursor ke baris tabel untuk menyorot blok.';
+  $('tIt').innerHTML='<thead><tr><th>Iterasi</th><th>a</th><th>b</th><th>a mod b</th></tr></thead><tbody>'+L.map((s,i)=>`<tr data-s="${i}"><td>${i+1}</td><td>${nf(s[0])}</td><td>${nf(s[1])}</td><td>${nf(s[2])}</td></tr>`).join('')+'</tbody>';
+  let t='';L.forEach((s,i)=>t+=`<span data-s="${i}">${' '.repeat(i*2)}fpb(${nf(s[0])}, ${nf(s[1])})  sisa ${nf(s[2])}</span>\n`);
+  const lb=L.length?L[L.length-1][1]:a;t+=`${' '.repeat(L.length*2)}fpb(${nf(lb)}, 0)  basis, kembali ${nf(g)}\n`;
+  for(let i=L.length-1;i>=0;i--)t+=`${' '.repeat(i*2)}kembali ${nf(g)}\n`;
+  $('stRe').innerHTML=t;
+  document.querySelectorAll('[data-s]').forEach(e=>{
+    e.onmouseenter=()=>hot(e.dataset.s,true);e.onmouseleave=()=>hot(e.dataset.s,false)});
+}
+function hot(i,on){document.querySelectorAll(`[data-s="${i}"]`).forEach(e=>e.classList.toggle('hot',on));document.querySelector('#mulai').classList.toggle('dim',on)}
+function go(){const a=Math.floor(+$('a').value),b=Math.floor(+$('b').value);
+  if(!(a>=1&&b>=1&&a<=1e15&&b<=1e15)){$('out').textContent='Isi a dan b dengan bilangan bulat 1 sampai 1.000.000.000.000.000.';return}render(a,b)}
+$('hit').onclick=go;['a','b'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')go()}));
+document.querySelectorAll('[data-p]').forEach(bt=>bt.onclick=()=>{const p={worst:[144,89],best:[200,100],ds:[130,105]}[bt.dataset.p];$('a').value=p[0];$('b').value=p[1];go()});
+
+/* ---------- pengujian ---------- */
+const pairBest=n=>[2*n,n];
+function pairWorst(n){let p=1,q=1;while(p+q<=n){[p,q]=[q,p+q]}return[p+q,q]}
+function pairAvg(n){if(n<3)return[2*n,n];let s=(12345+n)>>>0;const r=()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+  const c=[];for(let i=0;i<101;i++){const a=n+1+Math.floor(r()*(n-1));jm=0;fpbIt(a,n);c.push([jm,a])}c.sort((x,y)=>x[0]-y[0]);return[c[50][1],n]}
+const GEN={best:pairBest,average:pairAvg,worst:pairWorst};
+function median(v){v=v.slice().sort((a,b)=>a-b);return v[v.length>>1]}
+function bench(f,g,a,b){
+  const run=(h,k)=>{const t=performance.now();for(let i=0;i<k;i++)h(a,b);return performance.now()-t};
+  let k=256;for(let i=0;i<2000;i++){f(a,b);g(a,b)}
+  while(run(f,k)<6&&k<1e7)k*=2;
+  const u=[],v=[];for(let i=0;i<7;i++){u.push(run(f,k)*1e6/k);v.push(run(g,k)*1e6/k)}
+  return[median(u),median(v)]}
+let rows={py:D.hasil.baris.map(r=>({...r})),js:[]},src='py';
+const sleep=()=>new Promise(r=>setTimeout(r));
+$('jalan').onclick=async()=>{
+  const ns=[...new Set($('ukuran').value.split(/[,\s]+/).filter(Boolean).map(Number))];
+  if(!ns.length||ns.length>14||ns.some(n=>!Number.isInteger(n)||n<1||n>1e15)){$('warn').textContent='Ukuran input harus bilangan bulat 1 sampai 1.000.000.000.000.000, paling banyak 14 nilai.';return}
+  const btn=$('jalan');btn.disabled=true;rows.js=[];
+  try{for(const n of ns)for(const k of ['best','average','worst']){
+    btn.textContent=`Mengukur n = ${nf(n)}, ${k} ...`;await sleep();
+    const[a,b]=GEN[k](n);jm=0;const g1=fpbIt(a,b),m1=jm;jm=0;const g2=fpbRe(a,b),m2=jm;
+    const[t1,t2]=bench(fpbIt,fpbRe,a,b);
+    rows.js.push({kasus:k,n,a,b,fpb:g1,modulo_iteratif:m1,modulo_rekursif:m2,waktu_iteratif_ns:t1,waktu_rekursif_ns:t2,hasil_sama:g1===g2&&m1===m2});
+    if(rows.js.length%3===0)show()}}
+  finally{btn.disabled=false;btn.textContent='Ukur sekarang';show()}};
+function setSrc(s){src=s;$('srcPy').setAttribute('aria-pressed',s==='py');$('srcJs').setAttribute('aria-pressed',s==='js');$('jsctl').hidden=s!=='js';show()}
+$('srcPy').onclick=()=>setSrc('py');$('srcJs').onclick=()=>setSrc('js');
+['cIt','cRe','kasus'].forEach(i=>$(i).onchange=show);
+
+const KS={best:'terbaik',average:'rata-rata',worst:'terburuk'};
+function fmtT(ns){return ns<1000?ns.toFixed(ns<10?1:0)+' ns':ns<1e6?(ns/1e3).toFixed(ns<1e4?2:1)+' µs':(ns/1e6).toFixed(2)+' ms'}
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';const sup=e=>String(e).split('').map(c=>SUP[+c]).join('');
+function fmtTick(e){const v=10**e;return v<1e3?v+' ns':v<1e6?(v/1e3)+' µs':v<1e9?(v/1e6)+' ms':(v/1e9)+' s'}
+function chart(series){
+  const W=720,H=380,m={l:70,r:96,t:16,b:50},all=series.flatMap(s=>s.p);
+  if(!all.length)return`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#566078">Belum ada data. Tekan "Ukur sekarang".</text>`;
+  const lx=all.map(p=>Math.log10(p[0])),ly=all.map(p=>Math.log10(p[1]));
+  let x0=Math.floor(Math.min(...lx)),x1=Math.ceil(Math.max(...lx));if(x1===x0)x1++;
+  let y0=Math.floor(Math.min(...ly)),y1=Math.ceil(Math.max(...ly));if(y1===y0)y1++;
+  const X=v=>m.l+(Math.log10(v)-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(Math.log10(v)-y0)/(y1-y0)*(H-m.t-m.b);
+  let s='';
+  for(let e=y0;e<=y1;e++){const y=Y(10**e);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="#CDD3E0"/><text x="${m.l-8}" y="${y}" text-anchor="end" dominant-baseline="central" font-size="12" fill="#566078">${fmtTick(e)}</text>`}
+  const step=Math.max(1,Math.ceil((x1-x0)/8));
+  for(let e=x0;e<=x1;e+=step){const x=X(10**e);s+=`<line x1="${x}" x2="${x}" y1="${m.t}" y2="${H-m.b}" stroke="#E3E7EF"/><text x="${x}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="#566078">${e<4?nf(10**e):'10'+sup(e)}</text>`}
+  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="#182033" stroke-width="1.5"/><line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${H-m.b}" stroke="#182033" stroke-width="1.5"/>`;
+  s+=`<text x="${(m.l+W-m.r)/2}" y="${H-8}" text-anchor="middle" font-size="13" fill="#182033">Ukuran input n (skala log)</text><text transform="translate(14 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle" font-size="13" fill="#182033">Running time per pemanggilan (skala log)</text>`;
+  const ends=[];
+  series.forEach(se=>{const p=se.p.slice().sort((a,b)=>a[0]-b[0]);
+    s+=`<polyline fill="none" stroke="${se.c}" stroke-width="2.5" points="${p.map(q=>X(q[0])+','+Y(q[1])).join(' ')}"/>`;
+    p.forEach(q=>s+=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="3.5" fill="${se.c}"><title>${se.n}, n=${nf(q[0])}: ${fmtT(q[1])}</title></circle>`);
+    const q=p[p.length-1];ends.push([Y(q[1]),se]);});
+  ends.sort((a,b)=>a[0]-b[0]);if(ends.length===2&&ends[1][0]-ends[0][0]<16){ends[0][0]-=8;ends[1][0]+=8}
+  ends.forEach(e=>s+=`<text x="${W-m.r+8}" y="${e[0]}" dominant-baseline="central" font-size="14" font-weight="600" fill="${e[1].c}">${e[1].n}</text>`);
+  return s}
+function show(){
+  const R=rows[src],I=$('cIt').checked,E=$('cRe').checked,k=$('kasus').value;
+  const sel=R.filter(r=>r.kasus===k);
+  const ser=[];if(I)ser.push({n:'Iteratif',c:'#2447C8',p:sel.map(r=>[r.n,r.waktu_iteratif_ns])});if(E)ser.push({n:'Rekursif',c:'#D9621A',p:sel.map(r=>[r.n,r.waktu_rekursif_ns])});
+  $('chart').innerHTML=chart(ser);
+  const ord={best:0,average:1,worst:2};
+  const cols=['Kasus','n','a','b','FPB','Modulo it.','Modulo rek.'].concat(I?['Waktu iteratif']:[],E?['Waktu rekursif']:[]);
+  $('tab').innerHTML='<thead><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>'+(R.length?R.slice().sort((a,b)=>ord[a.kasus]-ord[b.kasus]||a.n-b.n).map(r=>'<tr>'+[KS[r.kasus],nf(r.n),nf(r.a),nf(r.b),nf(r.fpb),r.modulo_iteratif,r.modulo_rekursif].concat(I?[fmtT(r.waktu_iteratif_ns)]:[],E?[fmtT(r.waktu_rekursif_ns)]:[]).map(c=>`<td>${c}</td>`).join('')+'</tr>').join(''):`<tr><td colspan="${cols.length}">Belum ada data.</td></tr>`)+'</tbody>';
+  const mt=D.hasil.meta;
+  $('meta').textContent=src==='py'?`Diukur oleh benchmark.py: ${mt.implementasi} ${mt.python} di ${mt.sistem} ${mt.mesin}. Median dari ${mt.batch} batch × ${nf(mt.ulang)} pemanggilan, setelah pemanasan.`:'Diukur langsung di browser ini memakai port JavaScript dari kedua algoritma. Angkanya bukan waktu Python dan bergantung pada perangkatmu.';
+  if(!R.length){$('sum').textContent='';$('warn').textContent='Pilih ukuran input, lalu tekan "Ukur sekarang".';return}
+  const ok=R.every(r=>r.hasil_sama&&r.modulo_iteratif===r.modulo_rekursif),f=R.filter(r=>r.waktu_iteratif_ns<r.waktu_rekursif_ns).length;
+  const med=median(R.map(r=>r.waktu_rekursif_ns/r.waktu_iteratif_ns));
+  $('sum').innerHTML=`${ok?'FPB dan jumlah modulo kedua algoritma sama pada semua':'<b>Ada hasil yang berbeda pada</b>'} ${R.length} pasangan. Iteratif lebih cepat pada <b>${f}</b> dari ${R.length} pasangan; median waktu rekursif adalah <b>${med.toFixed(2).replace('.',',')}×</b> waktu iteratif.`;
+  $('warn').textContent=src==='py'?'Jumlah modulo identik, jadi selisih waktu berasal dari overhead pemanggilan fungsi di Python, bukan dari orde kompleksitas.':'Hasil satu kali ukur di browser dapat bergeser antar pengukuran; ulangi untuk memastikan.';
+}
+
+/* ---------- dataset dan kode ---------- */
+$('tDs').innerHTML='<thead><tr><th>Area</th><th>Data</th><th>Rata-rata (menit)</th><th>Interval</th></tr></thead><tbody>'+D.dataset.rute.map(r=>`<tr><td>${esc(r.area)}</td><td>${nf(r.jumlah)}</td><td>${String(r.rata.toFixed(2)).replace('.',',')}</td><td>${r.interval}</td></tr>`).join('')+'</tbody>';
+$('stDs').textContent=D.dataset.rantai.map(c=>`FPB(${c.a}, ${c.b})\n`+c.langkah.map(s=>`  ${s[0]} % ${s[1]} = ${s[2]}`).join('\n')+`\n  hasil ${c.hasil}, ${c.modulo} modulo`).join('\n\n')+`\n\nFPB semua interval = ${D.dataset.fpb} menit`;
+$('cIt2').textContent=[
+'function fpb_iteratif(a, b)',
+'    while b != 0 do',
+'        jumlah_modulo <- jumlah_modulo + 1',
+'        sisa <- a mod b',
+'        a <- b',
+'        b <- sisa',
+'    endwhile',
+'    return a',
+'endfunction'].join('\n');
+$('cRe2').textContent=[
+'function fpb_rekursif(a, b)',
+'    if b = 0 then',
+'        return a                       // basis',
+'    endif',
+'    jumlah_modulo <- jumlah_modulo + 1',
+'    return fpb_rekursif(b, a mod b)    // rekurens',
+'endfunction'].join('\n');
+/* ---------- jejak pemanggilan ---------- */
+let jmode='rek';
+function jgo(){
+  const a=Math.floor(+$('ja').value),b=Math.floor(+$('jb').value);
+  if(!(a>=1&&b>=1&&a<=1e15&&b<=1e15)){$('jsum').textContent='Isi a dan b dengan bilangan bulat 1 sampai 1.000.000.000.000.000.';$('jst').textContent='';return}
+  const {L,g}=jejak(a,b),m=L.length;let t='';
+  if(jmode==='rek'){
+    L.forEach((s,i)=>t+=' '.repeat(i)+`fpb(${s[0]}, ${s[1]})\n`);
+    t+=' '.repeat(m)+`fpb(${L[m-1][1]}, 0)  basis, kembalikan ${g}`;
+    $('jsum').innerHTML=`FPB(${nf(a)}, ${nf(b)}) = <b>${nf(g)}</b>, modulo = <b>${m}</b>, pemanggilan fungsi = <b>${m+1}</b>`;
+  }else{
+    L.forEach((s,i)=>t+=`iterasi ${i+1}:  ${s[0]} % ${s[1]} = ${s[2]}   →  a = ${s[1]}, b = ${s[2]}\n`);
+    t+=`b = 0, kembalikan a = ${g}`;
+    $('jsum').innerHTML=`FPB(${nf(a)}, ${nf(b)}) = <b>${nf(g)}</b>, modulo = <b>${m}</b>, iterasi = <b>${m}</b>`;
+  }
+  $('jst').textContent=t;
+}
+function jset(md){jmode=md;$('jIt').setAttribute('aria-pressed',md==='it');$('jRe').setAttribute('aria-pressed',md==='rek');jgo()}
+$('jhit').onclick=jgo;$('jIt').onclick=()=>jset('it');$('jRe').onclick=()=>jset('rek');
+['ja','jb'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')jgo()}));
+jgo();
+render(21,13);show();
+</script>
+</body>
+</html>

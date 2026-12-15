@@ -1,0 +1,91 @@
+{
+ "baris": 43739,
+ "rute": [
+  {
+   "area": "Metropolitian",
+   "jumlah": 32698,
+   "rata": 129.7,
+   "interval": 130
+  },
+  {
+   "area": "Other",
+   "jumlah": 1138,
+   "rata": 104.46,
+   "interval": 105
+  },
+  {
+   "area": "Semi-Urban",
+   "jumlah": 152,
+   "rata": 238.55,
+   "interval": 240
+  },
+  {
+   "area": "Urban",
+   "jumlah": 9751,
+   "rata": 109.43,
+   "interval": 110
+  }
+ ],
+ "rantai": [
+  {
+   "a": 130,
+   "b": 105,
+   "hasil": 5,
+   "modulo": 3,
+   "langkah": [
+    [
+     130,
+     105,
+     25
+    ],
+    [
+     105,
+     25,
+     5
+    ],
+    [
+     25,
+     5,
+     0
+    ]
+   ]
+  },
+  {
+   "a": 5,
+   "b": 240,
+   "hasil": 5,
+   "modulo": 2,
+   "langkah": [
+    [
+     5,
+     240,
+     5
+    ],
+    [
+     240,
+     5,
+     0
+    ]
+   ]
+  },
+  {
+   "a": 5,
+   "b": 110,
+   "hasil": 5,
+   "modulo": 2,
+   "langkah": [
+    [
+     5,
+     110,
+     5
+    ],
+    [
+     110,
+     5,
+     0
+    ]
+   ]
+  }
+ ],
+ "fpb": 5
+}
