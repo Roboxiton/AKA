@@ -11,10 +11,9 @@ def fpb(a, b):
     global jumlah_modulo
     if b == 0:
         return a
+    else: 
+        jumlah_modulo += 1
 
-    jumlah_modulo += 1
-
-    if catat_langkah:
-        langkah.append((a, b, a % b))
-
-    return fpb(b, a % b)
+        if catat_langkah:
+            langkah.append((a, b, a % b))
+        return fpb(b, a % b)
