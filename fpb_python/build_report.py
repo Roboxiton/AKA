@@ -222,13 +222,11 @@ for i, t in enumerate([
     p = para(f"[{i}] {t}", align=WD_ALIGN_PARAGRAPH.LEFT); p.paragraph_format.left_indent = Cm(1); p.paragraph_format.first_line_indent = Cm(-1)
 
 pagebreak()
-doc.add_heading("Lampiran A. Kode Python: fpb_iteratif.py", 1)
-code(open(os.path.join(B, "fpb_iteratif.py"), encoding="utf-8").read().split("\n"))
-doc.add_heading("Lampiran B. Kode Python: fpb_rekursif.py", 1)
-code(open(os.path.join(B, "fpb_rekursif.py"), encoding="utf-8").read().split("\n"))
-doc.add_heading("Lampiran C. Kode Python: pasangan.py", 1)
+doc.add_heading("Lampiran A. Kode Python: fpb.py (iteratif, rekursif, dan main)", 1)
+code(open(os.path.join(B, "fpb.py"), encoding="utf-8").read().split("\n"))
+doc.add_heading("Lampiran B. Kode Python: pasangan.py", 1)
 code(open(os.path.join(B, "pasangan.py"), encoding="utf-8").read().split("\n"))
-doc.add_heading("Lampiran D. Kode Python: benchmark.py", 1)
+doc.add_heading("Lampiran C. Kode Python: benchmark.py", 1)
 code(open(os.path.join(B, "benchmark.py"), encoding="utf-8").read().split("\n"))
 
 doc.core_properties.title = "Tugas Besar AKA: FPB Euclidean iteratif vs rekursif (Python)"; doc.core_properties.author = "Rafi Ahmad Muzzaki, Muhammad Rafi Hazimulfikri"

@@ -17,8 +17,8 @@
    "fpb": 1,
    "modulo_iteratif": 1,
    "modulo_rekursif": 1,
-   "waktu_iteratif_ns": 79.6,
-   "waktu_rekursif_ns": 91.07,
+   "waktu_iteratif_ns": 76.06,
+   "waktu_rekursif_ns": 86.92,
    "hasil_sama": true
   },
   {
@@ -29,8 +29,8 @@
    "fpb": 1,
    "modulo_iteratif": 1,
    "modulo_rekursif": 1,
-   "waktu_iteratif_ns": 80.14,
-   "waktu_rekursif_ns": 89.39,
+   "waktu_iteratif_ns": 75.53,
+   "waktu_rekursif_ns": 84.6,
    "hasil_sama": true
   },
   {
@@ -41,8 +41,8 @@
    "fpb": 1,
    "modulo_iteratif": 1,
    "modulo_rekursif": 1,
-   "waktu_iteratif_ns": 80.7,
-   "waktu_rekursif_ns": 90.07,
+   "waktu_iteratif_ns": 76.3,
+   "waktu_rekursif_ns": 86.29,
    "hasil_sama": true
   },
   {
@@ -53,8 +53,8 @@
    "fpb": 10,
    "modulo_iteratif": 1,
    "modulo_rekursif": 1,
-   "waktu_iteratif_ns": 82.39,
-   "waktu_rekursif_ns": 98.13,
+   "waktu_iteratif_ns": 75.97,
+   "waktu_rekursif_ns": 85.18,
    "hasil_sama": true
   },
   {
@@ -65,8 +65,8 @@
    "fpb": 2,
    "modulo_iteratif": 3,
    "modulo_rekursif": 3,
-   "waktu_iteratif_ns": 179.89,
-   "waktu_rekursif_ns": 209.79,
+   "waktu_iteratif_ns": 160.64,
+   "waktu_rekursif_ns": 192.59,
    "hasil_sama": true
   },
   {
@@ -77,8 +77,8 @@
    "fpb": 1,
    "modulo_iteratif": 5,
    "modulo_rekursif": 5,
-   "waktu_iteratif_ns": 320.22,
-   "waktu_rekursif_ns": 435.15,
+   "waktu_iteratif_ns": 247.99,
+   "waktu_rekursif_ns": 336.59,
    "hasil_sama": true
   },
   {
@@ -89,8 +89,8 @@
    "fpb": 20,
    "modulo_iteratif": 1,
    "modulo_rekursif": 1,
-   "waktu_iteratif_ns": 78.42,
-   "waktu_rekursif_ns": 86.58,
+   "waktu_iteratif_ns": 77.52,
+   "waktu_rekursif_ns": 85.06,
    "hasil_sama": true
   },
   {
@@ -101,8 +101,8 @@
    "fpb": 1,
    "modulo_iteratif": 3,
    "modulo_rekursif": 3,
-   "waktu_iteratif_ns": 172.23,
-   "waktu_rekursif_ns": 200.99,
+   "waktu_iteratif_ns": 158.73,
+   "waktu_rekursif_ns": 190.51,
    "hasil_sama": true
   },
   {
@@ -113,8 +113,8 @@
    "fpb": 1,
    "modulo_iteratif": 6,
    "modulo_rekursif": 6,
-   "waktu_iteratif_ns": 358.35,
-   "waktu_rekursif_ns": 416.68,
+   "waktu_iteratif_ns": 318.97,
+   "waktu_rekursif_ns": 383.96,
    "hasil_sama": true
   },
   {
@@ -125,8 +125,8 @@
    "fpb": 50,
    "modulo_iteratif": 1,
    "modulo_rekursif": 1,
-   "waktu_iteratif_ns": 81.85,
-   "waktu_rekursif_ns": 89.92,
+   "waktu_iteratif_ns": 75.53,
+   "waktu_rekursif_ns": 85.63,
    "hasil_sama": true
   },
   {
@@ -137,8 +137,8 @@
    "fpb": 2,
    "modulo_iteratif": 4,
    "modulo_rekursif": 4,
-   "waktu_iteratif_ns": 220.73,
-   "waktu_rekursif_ns": 308.88,
+   "waktu_iteratif_ns": 202.03,
+   "waktu_rekursif_ns": 293.73,
    "hasil_sama": true
   },
   {
@@ -149,8 +149,8 @@
    "fpb": 1,
    "modulo_iteratif": 8,
    "modulo_rekursif": 8,
-   "waktu_iteratif_ns": 427.37,
-   "waktu_rekursif_ns": 529.34,
+   "waktu_iteratif_ns": 403.47,
+   "waktu_rekursif_ns": 489.12,
    "hasil_sama": true
   },
   {
@@ -161,8 +161,8 @@
    "fpb": 100,
    "modulo_iteratif": 1,
    "modulo_rekursif": 1,
-   "waktu_iteratif_ns": 80.29,
-   "waktu_rekursif_ns": 90.52,
+   "waktu_iteratif_ns": 77.4,
+   "waktu_rekursif_ns": 86.69,
    "hasil_sama": true
   },
   {
@@ -173,8 +173,8 @@
    "fpb": 1,
    "modulo_iteratif": 4,
    "modulo_rekursif": 4,
-   "waktu_iteratif_ns": 220.03,
-   "waktu_rekursif_ns": 307.63,
+   "waktu_iteratif_ns": 201.69,
+   "waktu_rekursif_ns": 291.26,
    "hasil_sama": true
   },
   {
@@ -185,8 +185,8 @@
    "fpb": 1,
    "modulo_iteratif": 10,
    "modulo_rekursif": 10,
-   "waktu_iteratif_ns": 512.29,
-   "waktu_rekursif_ns": 639.15,
+   "waktu_iteratif_ns": 384.75,
+   "waktu_rekursif_ns": 487.1,
    "hasil_sama": true
   },
   {
@@ -197,8 +197,8 @@
    "fpb": 500,
    "modulo_iteratif": 1,
    "modulo_rekursif": 1,
-   "waktu_iteratif_ns": 81.79,
-   "waktu_rekursif_ns": 92.68,
+   "waktu_iteratif_ns": 61.5,
+   "waktu_rekursif_ns": 68.64,
    "hasil_sama": true
   },
   {
@@ -209,8 +209,8 @@
    "fpb": 5,
    "modulo_iteratif": 6,
    "modulo_rekursif": 6,
-   "waktu_iteratif_ns": 311.19,
-   "waktu_rekursif_ns": 381.16,
+   "waktu_iteratif_ns": 236.43,
+   "waktu_rekursif_ns": 317.78,
    "hasil_sama": true
   },
   {
@@ -221,8 +221,8 @@
    "fpb": 1,
    "modulo_iteratif": 13,
    "modulo_rekursif": 13,
-   "waktu_iteratif_ns": 652.31,
-   "waktu_rekursif_ns": 820.84,
+   "waktu_iteratif_ns": 629.5,
+   "waktu_rekursif_ns": 808.86,
    "hasil_sama": true
   },
   {
@@ -233,8 +233,8 @@
    "fpb": 1000,
    "modulo_iteratif": 1,
    "modulo_rekursif": 1,
-   "waktu_iteratif_ns": 88.07,
-   "waktu_rekursif_ns": 95.38,
+   "waktu_iteratif_ns": 79.97,
+   "waktu_rekursif_ns": 88.14,
    "hasil_sama": true
   },
   {
@@ -245,8 +245,8 @@
    "fpb": 4,
    "modulo_iteratif": 6,
    "modulo_rekursif": 6,
-   "waktu_iteratif_ns": 303.35,
-   "waktu_rekursif_ns": 370.46,
+   "waktu_iteratif_ns": 309.85,
+   "waktu_rekursif_ns": 388.97,
    "hasil_sama": true
   },
   {
@@ -257,8 +257,8 @@
    "fpb": 1,
    "modulo_iteratif": 15,
    "modulo_rekursif": 15,
-   "waktu_iteratif_ns": 723.05,
-   "waktu_rekursif_ns": 889.59,
+   "waktu_iteratif_ns": 724.47,
+   "waktu_rekursif_ns": 909.94,
    "hasil_sama": true
   },
   {
@@ -269,8 +269,8 @@
    "fpb": 5000,
    "modulo_iteratif": 1,
    "modulo_rekursif": 1,
-   "waktu_iteratif_ns": 75.6,
-   "waktu_rekursif_ns": 83.84,
+   "waktu_iteratif_ns": 78.33,
+   "waktu_rekursif_ns": 88.33,
    "hasil_sama": true
   },
   {
@@ -281,8 +281,8 @@
    "fpb": 8,
    "modulo_iteratif": 8,
    "modulo_rekursif": 8,
-   "waktu_iteratif_ns": 397.71,
-   "waktu_rekursif_ns": 501.06,
+   "waktu_iteratif_ns": 413.56,
+   "waktu_rekursif_ns": 506.38,
    "hasil_sama": true
   },
   {
@@ -293,8 +293,8 @@
    "fpb": 1,
    "modulo_iteratif": 18,
    "modulo_rekursif": 18,
-   "waktu_iteratif_ns": 880.92,
-   "waktu_rekursif_ns": 1094.55,
+   "waktu_iteratif_ns": 890.12,
+   "waktu_rekursif_ns": 1114.18,
    "hasil_sama": true
   },
   {
@@ -305,8 +305,8 @@
    "fpb": 10000,
    "modulo_iteratif": 1,
    "modulo_rekursif": 1,
-   "waktu_iteratif_ns": 77.15,
-   "waktu_rekursif_ns": 86.91,
+   "waktu_iteratif_ns": 78.76,
+   "waktu_rekursif_ns": 87.32,
    "hasil_sama": true
   },
   {
@@ -317,8 +317,8 @@
    "fpb": 4,
    "modulo_iteratif": 9,
    "modulo_rekursif": 9,
-   "waktu_iteratif_ns": 452.57,
-   "waktu_rekursif_ns": 604.43,
+   "waktu_iteratif_ns": 427.51,
+   "waktu_rekursif_ns": 548.28,
    "hasil_sama": true
   },
   {
@@ -329,8 +329,8 @@
    "fpb": 1,
    "modulo_iteratif": 19,
    "modulo_rekursif": 19,
-   "waktu_iteratif_ns": 964.61,
-   "waktu_rekursif_ns": 1152.73,
+   "waktu_iteratif_ns": 928.7,
+   "waktu_rekursif_ns": 1137.52,
    "hasil_sama": true
   },
   {
@@ -341,8 +341,8 @@
    "fpb": 1000000,
    "modulo_iteratif": 1,
    "modulo_rekursif": 1,
-   "waktu_iteratif_ns": 82.04,
-   "waktu_rekursif_ns": 91.48,
+   "waktu_iteratif_ns": 79.04,
+   "waktu_rekursif_ns": 88.56,
    "hasil_sama": true
   },
   {
@@ -353,8 +353,8 @@
    "fpb": 1,
    "modulo_iteratif": 13,
    "modulo_rekursif": 13,
-   "waktu_iteratif_ns": 687.21,
-   "waktu_rekursif_ns": 819.09,
+   "waktu_iteratif_ns": 691.03,
+   "waktu_rekursif_ns": 827.79,
    "hasil_sama": true
   },
   {
@@ -365,8 +365,8 @@
    "fpb": 1,
    "modulo_iteratif": 29,
    "modulo_rekursif": 29,
-   "waktu_iteratif_ns": 1470.69,
-   "waktu_rekursif_ns": 1774.23,
+   "waktu_iteratif_ns": 1468.62,
+   "waktu_rekursif_ns": 1789.62,
    "hasil_sama": true
   },
   {
@@ -377,8 +377,8 @@
    "fpb": 1000000000,
    "modulo_iteratif": 1,
    "modulo_rekursif": 1,
-   "waktu_iteratif_ns": 86.28,
-   "waktu_rekursif_ns": 93.14,
+   "waktu_iteratif_ns": 83.41,
+   "waktu_rekursif_ns": 90.28,
    "hasil_sama": true
   },
   {
@@ -389,8 +389,8 @@
    "fpb": 1,
    "modulo_iteratif": 18,
    "modulo_rekursif": 18,
-   "waktu_iteratif_ns": 1042.95,
-   "waktu_rekursif_ns": 1233.07,
+   "waktu_iteratif_ns": 775.55,
+   "waktu_rekursif_ns": 922.93,
    "hasil_sama": true
   },
   {
@@ -401,8 +401,8 @@
    "fpb": 1,
    "modulo_iteratif": 43,
    "modulo_rekursif": 43,
-   "waktu_iteratif_ns": 2478.84,
-   "waktu_rekursif_ns": 2848.14,
+   "waktu_iteratif_ns": 1741.92,
+   "waktu_rekursif_ns": 2143.6,
    "hasil_sama": true
   }
  ]

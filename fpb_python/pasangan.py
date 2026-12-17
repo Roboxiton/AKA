@@ -2,8 +2,7 @@
 Python memakai bilangan bulat tak terbatas, jadi tidak ada risiko integer overflow."""
 import random
 
-from fpb_iteratif import fpb as _fpb_it
-import fpb_iteratif as _it
+import fpb
 
 
 def best(n):
@@ -27,9 +26,9 @@ def average(n):
     kandidat = []
     for _ in range(101):
         a = n + 1 + rng.randrange(n - 1)
-        _it.jumlah_modulo = 0
-        _fpb_it(a, n)
-        kandidat.append((_it.jumlah_modulo, a))
+        fpb.jumlah_modulo = 0
+        fpb.fpb_iteratif(a, n)
+        kandidat.append((fpb.jumlah_modulo, a))
     kandidat.sort()
     return kandidat[50][1], n
 

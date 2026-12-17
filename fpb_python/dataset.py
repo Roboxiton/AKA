@@ -1,8 +1,7 @@
 """Studi kasus Amazon Delivery: interval tiap Area -> FPB seluruh interval (iteratif dan rekursif)."""
 import csv, json, os, sys
 
-import fpb_iteratif as it
-import fpb_rekursif as rek
+import fpb
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
@@ -24,13 +23,10 @@ def analisis(path):
                      "interval": int(rata / 5 + 0.5) * 5})      # pembulatan ke kelipatan 5
     rantai, g = [], rute[0]["interval"]
     for r in rute[1:]:
-        it.jumlah_modulo = rek.jumlah_modulo = 0
-        it.catat_langkah = True; it.langkah.clear()
-        h1, h2 = it.fpb(g, r["interval"]), rek.fpb(g, r["interval"])
-        it.catat_langkah = False
-        assert h1 == h2 and it.jumlah_modulo == rek.jumlah_modulo
-        rantai.append({"a": g, "b": r["interval"], "hasil": h1, "modulo": it.jumlah_modulo,
-                       "langkah": [list(x) for x in it.langkah]})
+        h1, m1, h2, m2 = fpb.hitung(g, r["interval"])
+        langkah = [list(x) for x in fpb.jejak(g, r["interval"])]
+        assert h1 == h2 and m1 == m2 == len(langkah)
+        rantai.append({"a": g, "b": r["interval"], "hasil": h1, "modulo": m1, "langkah": langkah})
         g = h1
     return {"baris": sum(jumlah.values()), "rute": rute, "rantai": rantai, "fpb": g}
 

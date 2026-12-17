@@ -12,12 +12,13 @@ Rafi Ahmad Muzzaki (103012500280), Muhammad Rafi Hazimulfikri (103012530059)
 ## Isi folder
 | Berkas | Fungsi |
 |---|---|
-| `fpb_iteratif.py`, `fpb_rekursif.py` | Dua algoritma Euclidean (operasi dasar modulo, dengan penghitung `jumlah_modulo`) |
+| `fpb.py` | Dua algoritma Euclidean (`fpb_iteratif`, `fpb_rekursif`) dalam satu berkas, plus `main()` berupa menu: hitung FPB, studi kasus, benchmark. Jalankan `python fpb.py` atau `python fpb.py 130 105` |
 | `pasangan.py` | Pembentuk pasangan (a, b): best (2n, n), worst (Fibonacci berurutan), average (acak, seed tetap) |
 | `benchmark.py` | Benchmark: pasangan identik untuk kedua algoritma, warm-up, 15 batch selang-seling, median |
 | `dataset.py` | Studi kasus Amazon Delivery: interval tiap Area, lalu FPB-nya |
 | `build_website.py` | Menyisipkan hasil Python ke `situs/template.html` menjadi `situs/index.html` |
 | `build_poster.py` | Membuat poster `.pptx` dari hasil yang sama |
+| `build_figures.py` | Grafik (matplotlib) dan screenshot website (playwright, opsional) untuk laporan |
 | `build_report.py` | Membuat laporan `.docx` dari hasil yang sama (`pip install python-docx`, grafik dari `figures/`) |
 | `hasil/` | Hasil benchmark dan dataset (CSV dan JSON) |
 
@@ -30,6 +31,8 @@ python dataset.py
 python build_website.py             # perbarui situs/index.html
 pip install python-pptx             # hanya untuk poster
 python build_poster.py
+python build_figures.py             # grafik laporan
+python build_report.py              # laporan .docx (pip install python-docx)
 ```
 `benchmark`, `dataset`, dan `build_website` hanya memakai pustaka standar Python.
 

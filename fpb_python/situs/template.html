@@ -161,7 +161,7 @@ footer{padding:28px clamp(16px,4vw,56px);color:var(--soft);font-size:14px;border
 
 <section id="kode">
 <h2>Pseudocode</h2>
-<p>Keduanya hanya berbeda pada perulangan <code>while</code> melawan pemanggilan diri sendiri. Kode Python lengkapnya ada di berkas <code>fpb_iteratif.py</code> dan <code>fpb_rekursif.py</code>.</p>
+<p>Keduanya hanya berbeda pada perulangan <code>while</code> melawan pemanggilan diri sendiri. Kode Python lengkapnya (kedua algoritma dalam satu berkas) ada di <code>fpb.py</code>.</p>
 <div class="two" style="margin-top:12px"><div><h3>Iteratif</h3><pre id="cIt2"></pre></div><div><h3>Rekursif</h3><pre id="cRe2"></pre></div></div>
 </section>
 <footer>Tugas Besar Analisis Kompleksitas Algoritma 2026/2027. Rafi Ahmad Muzzaki (103012500280) dan Muhammad Rafi Hazimulfikri (103012530059).</footer>
@@ -172,7 +172,7 @@ const $=id=>document.getElementById(id);
 const nf=v=>Number(v).toLocaleString('id-ID');
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
-/* ---------- port JavaScript dari fpb_iteratif.py dan fpb_rekursif.py ---------- */
+/* ---------- port JavaScript dari fpb.py ---------- */
 let jm=0;
 function fpbIt(a,b){while(b!==0){jm++;const s=a%b;a=b;b=s}return a}
 function fpbRe(a,b){if(b===0)return a;jm++;return fpbRe(b,a%b)}
@@ -290,23 +290,21 @@ function show(){
 $('tDs').innerHTML='<thead><tr><th>Area</th><th>Data</th><th>Rata-rata (menit)</th><th>Interval</th></tr></thead><tbody>'+D.dataset.rute.map(r=>`<tr><td>${esc(r.area)}</td><td>${nf(r.jumlah)}</td><td>${String(r.rata.toFixed(2)).replace('.',',')}</td><td>${r.interval}</td></tr>`).join('')+'</tbody>';
 $('stDs').textContent=D.dataset.rantai.map(c=>`FPB(${c.a}, ${c.b})\n`+c.langkah.map(s=>`  ${s[0]} % ${s[1]} = ${s[2]}`).join('\n')+`\n  hasil ${c.hasil}, ${c.modulo} modulo`).join('\n\n')+`\n\nFPB semua interval = ${D.dataset.fpb} menit`;
 $('cIt2').textContent=[
-'function fpb_iteratif(a, b)',
-'    while b != 0 do',
-'        jumlah_modulo <- jumlah_modulo + 1',
-'        sisa <- a mod b',
-'        a <- b',
-'        b <- sisa',
-'    endwhile',
-'    return a',
-'endfunction'].join('\n');
+'fpb_iteratif(a, b)',
+'  while b != 0 do',
+'    jumlah_modulo += 1',
+'    sisa ← a mod b',
+'    a ← b',
+'    b ← sisa',
+'  return a'].join('\n');
 $('cRe2').textContent=[
-'function fpb_rekursif(a, b)',
-'    if b = 0 then',
-'        return a                       // basis',
-'    endif',
-'    jumlah_modulo <- jumlah_modulo + 1',
-'    return fpb_rekursif(b, a mod b)    // rekurens',
-'endfunction'].join('\n');
+'fpb_rekursif(a, b)',
+'  if b = 0 then',
+'    return a',
+'  else',
+'     jumlah_modulo += 1',
+'     return fpb_rekursif(b, a mod b)',
+'  endif'].join('\n');
 /* ---------- jejak pemanggilan ---------- */
 let jmode='rek';
 function jgo(){

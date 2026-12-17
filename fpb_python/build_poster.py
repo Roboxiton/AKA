@@ -168,7 +168,7 @@ panel(c2, Y0, w2c, 2.2, "Algoritma Rekursif", "Rekursif")
 text(c2 + IN, Y0 + 0.62, w2c - 0.4, 0.4, [P("Memakai FPB(a, b) = FPB(b, a mod b); berhenti saat b = 0. Tiap pemanggilan menambah satu frame call stack.", 10.5)], "Rekursif (uraian)")
 box(c2 + IN, Y0 + 1.02, w2c - 0.4, 1.12, GRAY, "Rekursif (panel kode)", radius=0.05)
 text(c2 + IN + 0.1, Y0 + 1.06, w2c - 0.6, 1.05, [P(l, 9, False, INK, MONO, after=0, ls=0.98) for l in [
-    "fpb_rekursif(a, b)", "  if b = 0 then ", "  return a", "  jumlah_modulo += 1", "  return fpb_rekursif(b, a mod b)"]], "Rekursif (pseudocode)")
+    "fpb_rekursif(a, b)", "  if b = 0 then", "    return a", "  jumlah_modulo += 1", "  return fpb_rekursif(b, a mod b)"]], "Rekursif (pseudocode)")
 
 box(c2, ya, w2c, ha, WHITE, "Analisis rekursif (panel)")
 text(c2, ya + 0.1, w2c, 0.35, [P("Analisis Algoritma Rekursif", 14.5, True, INK, align=PP_ALIGN.CENTER)], "Analisis rekursif (judul)")

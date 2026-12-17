@@ -6,8 +6,7 @@ Pemakaian:
 Hasil: hasil/hasil_python.csv dan hasil/hasil_python.json"""
 import csv, gc, json, os, platform, statistics, sys, time
 
-import fpb_iteratif as it
-import fpb_rekursif as rek
+import fpb
 import pasangan
 
 UKURAN = [1, 10, 20, 50, 100, 500, 1000, 5000, 10000, 1000000, 1000000000]
@@ -15,10 +14,10 @@ WARMUP, ULANG, BATCH = 3000, 10000, 15
 HASIL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hasil")
 
 
-def hitung(modul, a, b):
-    modul.jumlah_modulo = 0
-    g = modul.fpb(a, b)
-    return g, modul.jumlah_modulo
+def hitung(f, a, b):
+    fpb.jumlah_modulo = 0
+    g = f(a, b)
+    return g, fpb.jumlah_modulo
 
 
 def waktu_ns(f1, f2, a, b):
@@ -37,10 +36,10 @@ def waktu_ns(f1, f2, a, b):
 
 
 def uji(kasus, n, a, b):
-    g1, m1 = hitung(it, a, b)
-    g2, m2 = hitung(rek, a, b)
+    g1, m1 = hitung(fpb.fpb_iteratif, a, b)
+    g2, m2 = hitung(fpb.fpb_rekursif, a, b)
     assert g1 == g2 and m1 == m2, f"hasil berbeda pada a={a}, b={b}"
-    t1, t2 = waktu_ns(it.fpb, rek.fpb, a, b)
+    t1, t2 = waktu_ns(fpb.fpb_iteratif, fpb.fpb_rekursif, a, b)
     return {"kasus": kasus, "n": n, "a": a, "b": b, "fpb": g1,
             "modulo_iteratif": m1, "modulo_rekursif": m2,
             "waktu_iteratif_ns": round(t1, 2), "waktu_rekursif_ns": round(t2, 2), "hasil_sama": g1 == g2}
